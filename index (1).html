@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>My AI Video Studio</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#29384d;--text:#f4f7fb;--muted:#9aabc0;--accent:#8b7cff;--accent2:#35c6b0}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 80% 0%,#20224b 0,transparent 32%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:19px 5%;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:18px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:20px}
+.tag{font-size:12px;color:#c9c3ff;border:1px solid #514b87;border-radius:30px;padding:6px 10px}
+main{width:min(1050px,92%);margin:35px auto 70px}
+.eyebrow{color:#a99fff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}
+h1{font-size:clamp(29px,6vw,48px);line-height:1.1;margin:10px 0}
+.intro{color:var(--muted);line-height:1.6;max-width:650px;margin-bottom:27px}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.panel{background:rgba(18,29,46,.94);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 18px 50px #0002}
+h2{font-size:17px;margin:0 0 17px}
+label{display:block;font-size:13px;font-weight:650;margin:16px 0 8px}
+textarea,select,input{width:100%;background:#0b1524;color:var(--text);border:1px solid #34445c;border-radius:10px;padding:12px;font:inherit;outline:none}
+textarea{min-height:145px;resize:vertical;line-height:1.5}
+textarea:focus,select:focus{border-color:var(--accent)}
+.hint{color:var(--muted);font-size:12px;line-height:1.5;margin-top:7px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:11px;padding:14px 17px;font-weight:750;font-size:14px;cursor:pointer}
+.primary{width:100%;margin-top:20px;color:white;background:linear-gradient(100deg,#7566ed,#a15ce6)}
+.preview{min-height:290px;border:1px dashed #465675;border-radius:14px;background:linear-gradient(145deg,#101b2d,#192440);display:grid;place-items:center;text-align:center;padding:20px}
+.preview-icon{font-size:42px;margin-bottom:12px}
+.preview p{color:var(--muted);font-size:13px;line-height:1.6;max-width:270px;margin:8px auto}
+.status{margin-top:14px;padding:12px;border-radius:10px;background:#0d1727;color:#b9c8dc;font-size:12px;line-height:1.55}
+.note{margin-top:18px;border-left:3px solid #e4b45b;background:#292315;padding:12px 14px;border-radius:8px;color:#e9d8ad;font-size:12px;line-height:1.55}
+footer{text-align:center;color:#71839b;font-size:12px;padding:20px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}main{margin-top:27px}.panel{padding:17px}.preview{min-height:220px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">✦</div><span>My AI Video Studio</span></div>
+  <span class="tag">YOUR CREATIVE WORKSPACE</span>
+</header>
+<main>
+  <div class="eyebrow">Turn your ideas into videos</div>
+  <h1>What video shall we create?</h1>
+  <p class="intro">Describe your idea in everyday language. Set the style and format, then prepare your video project.</p>
+  <div class="layout">
+    <section class="panel">
+      <h2>✍️ Your video instructions</h2>
+      <label for="prompt">Describe the video you want</label>
+      <textarea id="prompt" placeholder="Example: Create a 60-second motivational video about never giving up. Use beautiful nature scenes, an encouraging male narrator and uplifting background music."></textarea>
+      <div class="hint">Be as detailed as you like: topic, story, scenes, mood, audience and message.</div>
+      <div class="two">
+        <div><label for="kind">Video category</label><select id="kind"><option>Automatic / choose for me</option><option>Romance</option><option>Motivation</option><option>Education</option><option>Business advert</option><option>Storytelling</option><option>Entertainment</option><option>Travel</option><option>Other</option></select></div>
+        <div><label for="duration">Duration</label><select id="duration"><option>30 seconds</option><option selected>60 seconds</option><option>2 minutes</option><option>5 minutes</option><option>10 minutes</option></select></div>
+      </div>
+      <div class="two">
+        <div><label for="format">Video format</label><select id="format"><option>Vertical — TikTok / Shorts</option><option>Landscape — YouTube</option><option>Square — Social media</option></select></div>
+        <div><label for="voice">Narration voice</label><select id="voice"><option>Choose automatically</option><option>Male</option><option>Female</option><option>No narration</option></select></div>
+      </div>
+      <label for="music">Background music</label><select id="music"><option>Choose automatically</option><option>Inspirational</option><option>Romantic</option><option>Calm</option><option>Energetic</option><option>No music</option></select>
+      <button class="primary" onclick="prepareProject()">✦ Prepare my video project</button>
+      <div class="hint">This first version is the website interface. Video generation will be activated after we connect the AI services securely.</div>
+    </section>
+    <section class="panel">
+      <h2>🎬 Video preview</h2>
+      <div class="preview" id="preview">
+        <div><div class="preview-icon">▶️</div><strong>Your video preview will appear here</strong><p>Start by describing your idea in the box. Your project details will appear here when you prepare it.</p></div>
+      </div>
+      <div class="status" id="status">Studio status: Website interface ready. AI video services are not connected yet.</div>
+      <div class="note"><strong>Coming next:</strong> Connect the AI script writer, visual generator, voice, music and video renderer. Your private API keys will be kept on the server, not in this page.</div>
+    </section>
+  </div>
+</main>
+<footer>My AI Video Studio · Create something wonderful</footer>
+<script>
+function prepareProject(){
+  const prompt=document.getElementById('prompt').value.trim();
+  if(!prompt){alert('Please describe the video you want to create first.');return;}
+  const details=[
+    'Your video instructions have been saved in this page:',
+    prompt,
+    '',
+    'Category: '+document.getElementById('kind').value,
+    'Duration: '+document.getElementById('duration').value,
+    'Format: '+document.getElementById('format').value,
+    'Voice: '+document.getElementById('voice').value,
+    'Music: '+document.getElementById('music').value
+  ].join('\n');
+  document.getElementById('preview').innerHTML='<div><div class="preview-icon">📝</div><strong>Project brief prepared</strong><p>Your instructions are ready for the AI services connection stage.</p></div>';
+  document.getElementById('status').textContent='Project brief prepared. Actual video rendering will work after we connect the backend and AI providers.';
+  console.log(details);
+}
+</script>
+</body>
+</html>
